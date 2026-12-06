@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="6a974d0111edd92f463ca751a1277f354b8cfd60" content="6a974d0111edd92f463ca751a1277f354b8cfd60" />
 <meta charset="utf-8">
-<meta name="6a97888e-site-verification" content="edfc1d03c2e3546ba56ee3bd39a7ecc0">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="connect-src https: blob:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src https://zeno-cc045.firebaseapp.com https://*.magsrv.com https://magsrv.com; img-src data: blob: https:">
+<meta http-equiv="Content-Security-Policy" content="connect-src https: blob:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src https://zeno-cc045.firebaseapp.com; img-src data: blob: https:">
 <meta name="referrer" content="origin">
-<script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
 <meta name="format-detection" content="telephone=no">
 <script>try{var t=localStorage.getItem('p360_theme');var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <title>360Pin</title>
@@ -185,12 +184,6 @@ textarea{-webkit-user-select:text;user-select:text}
 .to i{width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}.to i svg{width:18px;height:18px}
 .to b{display:block;font-size:14px}.to span{font-size:12px;color:var(--mute)}
 .to .ck{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);flex:none}.to.sel .ck{border-color:var(--pur);background:radial-gradient(var(--pur) 45%,transparent 50%)}
-.adc{background:var(--card);border-radius:14px;overflow:hidden;padding:6px}
-.adc:not(.f){height:0;padding:0;opacity:0;pointer-events:none}
-.adc.f::before,.adb.f::before{content:"Sponsored";display:block;font-size:10px;color:var(--mute);padding:2px 4px 4px;text-align:left}
-.adb{margin:14px 0 4px;text-align:center;overflow:hidden}
-.adb:not(.f){height:0;margin:0;opacity:0;pointer-events:none}
-.adc ins,.adb ins{display:block;max-width:100%}
 </style>
 </head>
 <body>
@@ -256,7 +249,7 @@ const chipsData=["Nature","Travel","Fashion","Food","Home","Gaming","Anime"];
 const R={
 home:()=>`<div class="cols"><div class="col" id="hc1"></div><div class="col" id="hc2"></div></div><div id="hst"></div>`,
 search:()=>`<div class="row hd"><div class="bar" data-a="recent">${ic('search')}<span style="flex:1">Search for ideas…</span><span data-a="soon" style="color:var(--ink)">${ic('cam')}</span></div></div>
-${ZONES.banner?'<div class="adb" id="adb"></div>':`<div class="ban"><div class="bt"><h2>Discover Amazing Ideas</h2><p>Explore. Get Inspired.</p><button class="go" data-a="q" data-q="nature">Explore Now →</button></div><div class="bi">${svg('lake')}</div></div>`}
+<div class="ban"><div class="bt"><h2>Discover Amazing Ideas</h2><p>Explore. Get Inspired.</p><button class="go" data-a="q" data-q="nature">Explore Now →</button></div><div class="bi">${svg('lake')}</div></div>
 <h3>Popular Searches</h3><div class="chips">${chipsData.map(c=>`<button class="chip" data-a="q" data-q="${c.toLowerCase()}">${c}</button>`).join("")}</div>
 <div style="height:6px"></div><h3>${AN.top(1).length?'Recommended for you':'Popular ideas'}</h3><div class="cols"><div class="col" id="ec1"></div><div class="col" id="ec2"></div></div><div id="est"></div>`,
 recent:()=>`<div class="row hd"><button class="ico" data-a="back">${ic('back')}</button><div class="bar">${ic('search')}<input id="rin" placeholder="Search for ideas…" enterkeyhint="search" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false"><button data-a="clr" style="color:var(--ink)" class="ico">${ic('x')}</button></div></div>
@@ -282,7 +275,7 @@ function show(name,arg){
   $('nav').innerHTML=[['home','Home'],['search','Search']].map(a=>`<button class="${a[0]} ${tab==a[0]?'act':''}" data-a="tab" data-t="${a[0]}">${ic(a[0])}${a[1]}</button>`).join("")+`<button class="plus" data-a="plus" aria-label="Create">${ic('plus')}</button><button class="${tab=='notif'?'act':''}" data-a="tab" data-t="notif">${ic('bell')}${unread()?`<span class="badge">${unread()}</span>`:''}Notifications</button><button class="${tab=='profile'?'act':''}" data-a="tab" data-t="profile">${ic('user')}Profile</button>`;
   if(name=='create')fillCreate();
   if(name=='home')feedStart();
-  if(name=='search'){exploreStart();adBanner()}
+  if(name=='search'){exploreStart()}
   if(name=='results')searchStart(arg);
   if(name=='preview'){AN.view(ITEMS[arg]);moreStart(arg)}
   if(name=='recent'){const inp=$('rin');inp.focus();inp.onkeydown=e=>{if(e.key=='Enter'&&inp.value.trim())runQ(inp.value.trim())}}
@@ -391,15 +384,7 @@ async function uns(ep,p,t=1){const u=new URL('https://api.unsplash.com/'+ep);u.s
 async function rnd(ep,p,t=1){const u=new URL(RB+ep);for(const k in p)u.searchParams.set(k,p[k]);if(!navigator.onLine)throw new Error('Offline');try{const r=await fetch(u.toString());if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();const out=(Array.isArray(d)?d:(d.results||d.images||d.data||[])).map(fromR).filter(i=>i>=0);out.next=d.nextCursor||null;out.more=d.hasMore;return out}catch(e){if(t>0&&navigator.onLine){await wait(500);return rnd(ep,p,t-1)}throw e}}
 async function qfetch(q,p,per,wu=1,wr=1){const[a,b]=await Promise.all([wu?uns('search/photos',{query:q,page:p,per_page:per}).then(d=>({d:(d.results||[]).map(fromU)})).catch(()=>({e:1})):{d:[]},wr?rnd('/api/search',{q:q,page:p,limit:20,cursor:(p-1)*20}).then(d=>({d})).catch(()=>({e:1})):{d:[]}]);return{u:a.d||[],r:b.d||[],ue:!!a.e,re:!!b.e}}
 const mix=(u,r)=>{const o=[];let k=0;r.forEach((x,n)=>{o.push(x);if(n%4==3&&k<u.length)o.push(u[k++])});o.push(...u.slice(k));return o.filter(i=>i>=0)};
-/* ---- Ads (ExoClick). Paste a zone id into ZONES to switch that spot on ---- */
-const ZONES={feed:'6123082',banner:'6123228',slide:''};
-const AD_EVERY=8,AD_MAX=5;
-function adServe(){try{(window.AdProvider=window.AdProvider||[]).push({serve:{}})}catch(e){}}
-function adMount(box,zone,onFill,tagClass='eas6a97888e20'){const ins=document.createElement('ins');ins.className=tagClass;ins.setAttribute('data-zoneid',zone);box.appendChild(ins);let done=0;const ok=()=>{if(done||!ins.childElementCount)return;done=1;box.classList.add('f');if(onFill)onFill()};new MutationObserver(ok).observe(ins,{childList:true,subtree:true});setTimeout(()=>{if(!done&&box.parentNode&&box.classList.contains('adc'))box.remove()},10000);adServe()}
-function adPut(a,b){const t=(a._h||0)<=(b._h||0)?a:b,w=t.clientWidth||t._w||170,box=document.createElement('div');box.className='adc';t.appendChild(box);adMount(box,ZONES.feed,()=>{t._h=(t._h||0)+w*0.9+58})}
-function adBanner(){const h=$('adb');if(h&&ZONES.banner&&!h.firstChild)adMount(h,ZONES.banner,null,'eas6a97888e10')}
-function adSlide(){if(ZONES.slide&&!document.getElementById('adsl')){const d=document.createElement('div');d.id='adsl';$('app').appendChild(d);adMount(d,ZONES.slide)}}
-const put=(a,b,i)=>{const p=ITEMS[i],t=(a._h||0)<=(b._h||0)?a:b,w=t.clientWidth||t._w||170;t._w=w;t._h=(t._h||0)+w*(p?p.r:1.3)+58;const d=document.createElement('div');d.innerHTML=card(i);t.appendChild(d.firstChild);if(ZONES.feed&&a.id=='hc1'){a._n=(a._n||0)+1;if(a._n%AD_EVERY==0&&a._n/AD_EVERY<=AD_MAX)adPut(a,b)}};
+const put=(a,b,i)=>{const p=ITEMS[i],t=(a._h||0)<=(b._h||0)?a:b,w=t.clientWidth||t._w||170;t._w=w;t._h=(t._h||0)+w*(p?p.r:1.3)+58;const d=document.createElement('div');d.innerHTML=card(i);t.appendChild(d.firstChild)};
 const skel=(a,b,n)=>{for(let i=0;i<n;i++){const d=document.createElement('div');d.className='pin skel';d.innerHTML='<div class="img sk" style="aspect-ratio:1/'+[1.2,1.5,1.8,1.4][i%4]+'"></div>';(a.children.length<=b.children.length?a:b).appendChild(d)}};
 const errBox=(t,act)=>`<div class="emp"><b>${t}</b>${navigator.onLine?'Please try again.':'Check your internet connection.'}<br><button data-a="${act}">${navigator.onLine?'Retry':'Refresh'}</button></div>`;
 const F={un:1,rn:1,rc:null,hasU:1,hasR:1,busy:0,fail:0,ids:[]};let homeY=0,restoreHome=false;
@@ -529,7 +514,6 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0','c','x','s','u','p'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key=='Escape'&&['sheet','auth','dlg','theme'].includes(L[L.length-1]))history.back()});
 show('home');
-setTimeout(adSlide,3800);
 setTimeout(()=>{const s=$('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),600)}},3000);
 </script>
 </body>
