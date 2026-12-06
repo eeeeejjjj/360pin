@@ -273,9 +273,12 @@ function loadHilltopSearchBanner(){
   const slot=$('hilltop-search-banner');
   if(!slot || slot.dataset.loaded==='1') return;
   slot.dataset.loaded='1';
-  const loader=document.createElement('script');
-  loader.textContent='(function(pmpqhl){\nvar d=document,\n    s=d.createElement("script"),\n    l=d.currentScript||d.scripts[d.scripts.length-1];\ns.settings=pmpqhl||{};\ns.src="//fond-appointment.com/b/X.VssDdKGUlo0EYLW/ct/WeMma9RuDZBUilRk-PuTVcH2YOzTigVzzNiDfkOt/NczsY/5nOuDuMv1MM/wV";\ns.async=true;\ns.referrerPolicy="no-referrer-when-downgrade";\nl.parentNode.insertBefore(s,l);\n})({})';
-  slot.appendChild(loader);
+  const adScript=document.createElement('script');
+  adScript.settings={};
+  adScript.src='https://fond-appointment.com/b/X.VssDdKGUlo0EYLW/ct/WeMma9RuDZBUilRk-PuTVcH2YOzTigVzzNiDfkOt/NczsY/5nOuDuMv1MM/wV';
+  adScript.async=true;
+  adScript.referrerPolicy='no-referrer-when-downgrade';
+  slot.appendChild(adScript);
 }
 function show(name,arg){
   ['home','search','recent','results','preview','create','notif','profile','ndetail'].forEach(s=>$(s).classList.toggle('on',s==name));
