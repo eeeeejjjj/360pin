@@ -392,14 +392,11 @@ async function rnd(ep,p,t=1){const u=new URL(RB+ep);for(const k in p)u.searchPar
 async function qfetch(q,p,per,wu=1,wr=1){const[a,b]=await Promise.all([wu?uns('search/photos',{query:q,page:p,per_page:per}).then(d=>({d:(d.results||[]).map(fromU)})).catch(()=>({e:1})):{d:[]},wr?rnd('/api/search',{q:q,page:p,limit:20,cursor:(p-1)*20}).then(d=>({d})).catch(()=>({e:1})):{d:[]}]);return{u:a.d||[],r:b.d||[],ue:!!a.e,re:!!b.e}}
 const mix=(u,r)=>{const o=[];let k=0;r.forEach((x,n)=>{o.push(x);if(n%4==3&&k<u.length)o.push(u[k++])});o.push(...u.slice(k));return o.filter(i=>i>=0)};
 /* ---- Ads (ExoClick). Paste a zone id into ZONES to switch that spot on ---- */
-const ZONES={feed:'6123082',banner:'',slide:''};
-const AD_EVERY=8,AD_MAX=5;
+const ZONES={banner:'6123228'};
 function adServe(){try{(window.AdProvider=window.AdProvider||[]).push({serve:{}})}catch(e){}}
-function adMount(box,zone,onFill){const ins=document.createElement('ins');ins.className='eas6a97888e20';ins.setAttribute('data-zoneid',zone);box.appendChild(ins);let done=0;const ok=()=>{if(done||!ins.childElementCount)return;done=1;box.classList.add('f');if(onFill)onFill()};new MutationObserver(ok).observe(ins,{childList:true,subtree:true});setTimeout(()=>{if(!done&&box.parentNode&&box.classList.contains('adc'))box.remove()},10000);adServe()}
-function adPut(a,b){const t=(a._h||0)<=(b._h||0)?a:b,w=t.clientWidth||t._w||170,box=document.createElement('div');box.className='adc';t.appendChild(box);adMount(box,ZONES.feed,()=>{t._h=(t._h||0)+w*0.9+58})}
+function adMount(box,zone,onFill){const ins=document.createElement('ins');ins.className='eas6a97888e10';ins.setAttribute('data-zoneid',zone);box.appendChild(ins);let done=0;const ok=()=>{if(done||!ins.childElementCount)return;done=1;box.classList.add('f');if(onFill)onFill()};new MutationObserver(ok).observe(ins,{childList:true,subtree:true});setTimeout(()=>{if(!done&&box.parentNode&&box.classList.contains('adc'))box.remove()},10000);adServe()}
 function adBanner(){const h=$('adb');if(h&&ZONES.banner&&!h.firstChild)adMount(h,ZONES.banner)}
-function adSlide(){if(ZONES.slide&&!document.getElementById('adsl')){const d=document.createElement('div');d.id='adsl';$('app').appendChild(d);adMount(d,ZONES.slide)}}
-const put=(a,b,i)=>{const p=ITEMS[i],t=(a._h||0)<=(b._h||0)?a:b,w=t.clientWidth||t._w||170;t._w=w;t._h=(t._h||0)+w*(p?p.r:1.3)+58;const d=document.createElement('div');d.innerHTML=card(i);t.appendChild(d.firstChild);if(ZONES.feed&&a.id=='hc1'){a._n=(a._n||0)+1;if(a._n%AD_EVERY==0&&a._n/AD_EVERY<=AD_MAX)adPut(a,b)}};
+const put=(a,b,i)=>{const p=ITEMS[i],t=(a._h||0)<=(b._h||0)?a:b,w=t.clientWidth||t._w||170;t._w=w;t._h=(t._h||0)+w*(p?p.r:1.3)+58;const d=document.createElement('div');d.innerHTML=card(i);t.appendChild(d.firstChild)};
 const skel=(a,b,n)=>{for(let i=0;i<n;i++){const d=document.createElement('div');d.className='pin skel';d.innerHTML='<div class="img sk" style="aspect-ratio:1/'+[1.2,1.5,1.8,1.4][i%4]+'"></div>';(a.children.length<=b.children.length?a:b).appendChild(d)}};
 const errBox=(t,act)=>`<div class="emp"><b>${t}</b>${navigator.onLine?'Please try again.':'Check your internet connection.'}<br><button data-a="${act}">${navigator.onLine?'Retry':'Refresh'}</button></div>`;
 const F={un:1,rn:1,rc:null,hasU:1,hasR:1,busy:0,fail:0,ids:[]};let homeY=0,restoreHome=false;
